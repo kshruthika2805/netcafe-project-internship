@@ -90,3 +90,6 @@ NETCAFE/
 - Service amounts are sample configurable charges. Staff should confirm them and separate official department fees before taking payment.
 - There is no online payment gateway. The payment page displays the configured charge; staff record payment only after receiving it at the centre.
 - The app expects the schema and seed rows from `schema.sql` to be installed before it starts.
+
+
+<img width="1882" height="862" alt="image" src="https://github.com/user-attachments/assets/eea9b2a9-815f-4111-872f-e2d12376fdef" />
