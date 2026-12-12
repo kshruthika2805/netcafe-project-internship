@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Create Account | Shruthika's NetCafe{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-card"><div class="text-center mb-4"><span class="category-icon"><i class="bi bi-person-plus"></i></span><h1 class="h3 fw-bold mt-3">Create your account</h1><p class="text-secondary">Register to submit and track service requests.</p></div>
+<form method="post" novalidate><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<div class="mb-3"><label class="form-label" for="name">Full name</label><input class="form-control" id="name" name="name" maxlength="120" autocomplete="name" required></div>
+<div class="mb-3"><label class="form-label" for="mobile">Mobile number</label><input class="form-control" id="mobile" name="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="tel" required><div class="form-text">Use the 10-digit number you'll use to track requests.</div></div>
+<div class="mb-3"><label class="form-label" for="email">Email <span class="text-secondary">(optional)</span></label><input class="form-control" id="email" name="email" type="email" maxlength="254" autocomplete="email"></div>
+<div class="mb-3"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" minlength="8" autocomplete="new-password" required></div>
+<button class="btn btn-primary w-100" type="submit">Create account</button></form><p class="text-center small mt-3 mb-0">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p></div></section>
+{% endblock %}

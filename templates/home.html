@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Shruthika's NetCafe | Digital Services Made Simple{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container py-5">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-lg-7 py-5">
+        <span class="eyebrow"><i class="bi bi-patch-check-fill me-2"></i>Your trusted neighbourhood digital service centre</span>
+        <h1 class="display-4 fw-bold mt-3">Digital services,<br><span class="text-accent">made simple.</span></h1>
+        <p class="lead text-secondary mt-3">Friendly help with applications, certificates, printing and more — all in one place.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="btn btn-primary btn-lg" href="{{ url_for('services') }}">Explore services <i class="bi bi-arrow-right ms-1"></i></a>
+          <a class="btn btn-outline-primary btn-lg" href="{{ url_for('track') }}">Track a request</a>
+        </div>
+        <div class="hero-note mt-4"><i class="bi bi-shield-lock me-2"></i>We provide application assistance, not official government decisions or updates.</div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="hero-art"><div class="hero-icon"><i class="bi bi-laptop"></i></div><div class="floating-card"><i class="bi bi-check-circle-fill text-success me-2"></i>Request tracking made easy</div><div class="hero-dots"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container py-5">
+  <div class="section-heading text-center mb-4"><span class="eyebrow">HOW WE HELP</span><h2 class="fw-bold mt-2">Services for everyday needs</h2><p class="text-secondary">Get clear guidance and practical support from start to finish.</p></div>
+  <div class="row g-3">
+    {% for category in categories %}
+    <div class="col-6 col-md-4 col-lg-3"><a class="category-tile" href="{{ url_for('services') }}"><span class="category-icon"><i class="bi {{ category.icon }}"></i></span><strong>{{ category.name }}</strong><small>{{ category.description }}</small></a></div>
+    {% endfor %}
+  </div>
+</section>
+<section class="bg-soft py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4"><div><span class="eyebrow">POPULAR SERVICES</span><h2 class="fw-bold mt-2 mb-0">Start with what you need</h2></div><a href="{{ url_for('services') }}" class="link-primary">All services <i class="bi bi-arrow-right"></i></a></div>
+    <div class="row g-3">
+      {% for service in services %}
+      <div class="col-md-6 col-lg-4"><div class="service-card h-100"><div class="d-flex justify-content-between"><span class="category-icon small-icon"><i class="bi {{ service.icon }}"></i></span><span class="price">₹{{ '%.2f'|format(service.price) }}</span></div><h3 class="h5 mt-3">{{ service.name }}</h3><p class="text-secondary">{{ service.description or service.category_name }}</p><a href="{{ url_for('request_service') if session.get('customer_id') else url_for('register') }}" class="stretched-link">Request service</a></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="container py-5"><div class="cta-band"><div><h2 class="h3 fw-bold">Need a little help getting started?</h2><p class="mb-0">Create an account to submit and track a service request.</p></div><a class="btn btn-light text-primary fw-semibold" href="{{ url_for('register') }}">Register today</a></div></section>
+{% endblock %}

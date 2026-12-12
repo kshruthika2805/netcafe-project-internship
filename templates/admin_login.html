@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Administrator Login | Shruthika's NetCafe{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-card"><div class="text-center mb-4"><span class="category-icon"><i class="bi bi-shield-lock"></i></span><h1 class="h3 fw-bold mt-3">Administrator sign in</h1><p class="text-secondary">Authorized staff only.</p></div><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><div class="mb-3"><label class="form-label" for="username">Username</label><input class="form-control" id="username" name="username" autocomplete="username" required></div><div class="mb-3"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required></div><button class="btn btn-primary w-100" type="submit">Sign in securely</button></form></div></section>
+{% endblock %}
